@@ -1,9 +1,9 @@
 ﻿validation_target_year,mae_dollars,display_model
-2023,2246686.145882406,Gradient Boosting
-2024,1823328.7094262792,Gradient Boosting
-2025,1732156.7369515228,Gradient Boosting
-2026,1787548.7807705102,Gradient Boosting
+2023,2114666.09573758,Extra Trees
+2024,1892310.5386333736,Extra Trees
+2025,1701059.0665322586,Extra Trees
+2026,1583541.7536171724,Extra Trees
 2023,2383635.468482535,Current salary baseline
 2024,2091049.0446655145,Current salary baseline
 2025,1862404.78295966,Current salary baseline
-2026,1989618.313671877,Current salary baseline
+2026,1977718.0712784813,Current salary baseline

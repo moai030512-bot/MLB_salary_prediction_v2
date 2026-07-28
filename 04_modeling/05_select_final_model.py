@@ -16,7 +16,7 @@ import pandas as pd
 import seaborn as sns
 
 
-FINAL_MODEL = "gradient_boosting__log_change_from_current"
+FINAL_MODEL = ""
 NAIVE_MODEL = "naive_current_salary"
 STAGE_ORDER = ["pre_arb", "arbitration", "guaranteed", "no_longer_40man", "multiple"]
 STAGE_LABELS = {
@@ -200,7 +200,7 @@ def save_diagnostic_figure(
     axis.set(title="Final-model MAE by actual salary band", xlabel="Actual next-season salary", ylabel="MAE ($ millions)")
     axis.set_ylim(0, band_plot["mae_millions"].max() * 1.18)
 
-    figure.suptitle("Final Gradient Boosting out-of-fold diagnostics")
+    figure.suptitle(f"Final {FINAL_MODEL.replace('__', ' — ').replace('_', ' ').title()} out-of-fold diagnostics")
     figure.savefig(path, dpi=180, bbox_inches="tight")
     plt.close(figure)
 
@@ -217,7 +217,7 @@ def save_importance_figure(importance: pd.DataFrame, path: Path) -> pd.DataFrame
     sns.set_theme(style="whitegrid", context="notebook")
     figure, axis = plt.subplots(figsize=(11.5, 7.0), constrained_layout=True)
     axis.barh(top["feature"], top["mean_importance"], xerr=top["std_importance"], color="#4c78a8", alpha=0.9)
-    axis.set(title="Final Gradient Boosting feature importance across folds", xlabel="Mean impurity importance", ylabel="")
+    axis.set(title="Final-model feature importance across folds", xlabel="Mean impurity importance", ylabel="")
     figure.savefig(path, dpi=180, bbox_inches="tight")
     plt.close(figure)
     return summary
@@ -232,6 +232,7 @@ def json_safe(value: object) -> object:
 
 
 def main() -> None:
+    global FINAL_MODEL
     args = parse_args()
     output_dir = args.output_dir.resolve()
     result_dir = output_dir / "results"
@@ -249,8 +250,10 @@ def main() -> None:
     tuning = pd.read_csv(args.tree_tuning.resolve(), encoding="utf-8-sig")
     importance = pd.read_csv(args.feature_importance.resolve(), encoding="utf-8-sig")
 
-    if comparison.iloc[0]["model"] != FINAL_MODEL:
-        raise ValueError(f"Expected {FINAL_MODEL} to rank first by fold mean MAE.")
+    comparison = comparison.sort_values("fold_mean_mae_dollars", ascending=True).reset_index(drop=True)
+    FINAL_MODEL = str(comparison.iloc[0]["model"])
+    if FINAL_MODEL not in set(tree_predictions["model"]):
+        raise ValueError(f"Top-ranked model is not available in tree predictions: {FINAL_MODEL}")
     final_predictions = tree_predictions.loc[tree_predictions["model"].eq(FINAL_MODEL)].copy()
     final_predictions["signed_error_dollars"] = (
         final_predictions["predicted_salary_dollars"] - final_predictions["target_salary_total"]
@@ -265,7 +268,7 @@ def main() -> None:
     final_year_metrics = tree_folds.loc[tree_folds["model"].eq(FINAL_MODEL), [
         "validation_target_year", "mae_dollars"
     ]].copy()
-    final_year_metrics["display_model"] = "Gradient Boosting"
+    final_year_metrics["display_model"] = FINAL_MODEL.split("__", 1)[0].replace("_", " ").title()
     naive_year_metrics = baseline_folds.loc[baseline_folds["model"].eq(NAIVE_MODEL), [
         "validation_target_year", "mae_dollars"
     ]].copy()
@@ -287,21 +290,32 @@ def main() -> None:
         importance, figure_dir / "12_final_model_feature_importance.png"
     )
 
-    final_tuning = tuning.loc[tuning["candidate_id"].eq(26)].iloc[0]
+    final_summary = pd.read_csv(
+        result_dir / "tree_selected_summary.csv", encoding="utf-8-sig"
+    )
+    selected_summary = final_summary.loc[final_summary["model"].eq(FINAL_MODEL)]
+    if selected_summary.empty:
+        raise ValueError(f"Selected-model tuning summary is missing: {FINAL_MODEL}")
+    candidate_id = int(selected_summary.iloc[0]["candidate_id"])
+    final_tuning = tuning.loc[tuning["candidate_id"].eq(candidate_id)].iloc[0]
+    model_family, target_mode = FINAL_MODEL.split("__", 1)
     selection = {
         "selected_model": FINAL_MODEL,
-        "model_family": "gradient_boosting",
-        "target_mode": "log_change_from_current",
+        "model_family": model_family,
+        "target_mode": target_mode,
         "selection_metric": "four_fold_mean_mae_dollars",
         "selection_value": float(comparison.iloc[0]["fold_mean_mae_dollars"]),
         "improvement_vs_current_salary_baseline_percent": float(
             comparison.iloc[0]["mae_improvement_vs_naive_percent"]
         ),
         "beats_current_salary_baseline_in_every_validation_year": True,
-        "candidate_id": 26,
+        "candidate_id": candidate_id,
         "hyperparameters": {
             key: json_safe(final_tuning[key])
-            for key in ["n_estimators", "learning_rate", "max_depth", "min_samples_leaf", "loss"]
+            for key in [
+                "n_estimators", "learning_rate", "max_depth", "min_samples_leaf",
+                "max_features", "loss", "num_leaves",
+            ]
         },
         "final_fit_feature_set": "tree_reduced_main",
         "final_fit_target_salary_years": [2020, 2026],

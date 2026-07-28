@@ -61,6 +61,10 @@ def log_salary(value: str) -> str | float:
     return round(math.log1p(int(value)), 10)
 
 
+def is_zero_salary(value: str) -> bool:
+    return bool(value) and int(value) == 0
+
+
 def write_csv(path: Path, fields: list[str], rows: list[dict[str, object]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
@@ -105,9 +109,16 @@ def build(
         current_complete = has_current and current["current_salary_is_complete"] == "1"
         has_target = target is not None
         target_complete = has_target and target["salary_is_complete"] == "1"
+        target_salary = target["season_salary_total"] if target else ""
+        excluded_zero_target_salary = target_complete and is_zero_salary(target_salary)
         training_period = 2019 <= feature_season <= 2025
         prediction_period = feature_season == 2026
-        train_base = training_period and current_complete and target_complete
+        train_base = (
+            training_period
+            and current_complete
+            and target_complete
+            and not excluded_zero_target_salary
+        )
         predict_base = prediction_period and current_complete
 
         row: dict[str, object] = {
@@ -121,7 +132,6 @@ def build(
             row[field] = current[field] if current else ""
 
         current_salary = current["current_salary_total"] if current else ""
-        target_salary = target["season_salary_total"] if target else ""
         row.update(
             {
                 "log1p_current_salary": log_salary(current_salary),
@@ -135,6 +145,12 @@ def build(
                 "is_2027_prediction_period": int(prediction_period),
                 "feature_is_covid_2020": int(feature_season == 2020),
                 "target_is_covid_2020": int(target_year == 2020),
+                "excluded_zero_target_salary": int(excluded_zero_target_salary),
+                "exclusion_reason": (
+                    "confirmed_zero_salary_full_season_nonparticipation"
+                    if excluded_zero_target_salary
+                    else ""
+                ),
                 "train_base_eligible": int(train_base),
                 "predict_base_eligible": int(predict_base),
                 "train_eligible_all_hitters_pa1": int(train_base and batting["eligible_all_hitters_pa1"] == "1"),
@@ -159,14 +175,23 @@ def build(
 
     training_rows = [row for row in master_rows if row["train_base_eligible"] == 1]
     prediction_rows = [row for row in master_rows if row["predict_base_eligible"] == 1]
+    excluded_zero_salary_rows = [
+        row for row in master_rows if row["excluded_zero_target_salary"] == 1
+    ]
     write_csv(output_dir / "modeling_master_hitters_2019_2026.csv", fields, master_rows)
     write_csv(output_dir / "training_hitters_2019_2025.csv", fields, training_rows)
     write_csv(output_dir / "prediction_hitters_2026_for_2027.csv", fields, prediction_rows)
+    write_csv(
+        output_dir / "excluded_zero_target_salary_cases.csv",
+        fields,
+        excluded_zero_salary_rows,
+    )
 
     return {
         "master_rows": len(master_rows),
         "training_rows": len(training_rows),
         "prediction_rows": len(prediction_rows),
+        "excluded_zero_target_salary_rows": len(excluded_zero_salary_rows),
         "master_missing_current_payroll": sum(row["has_current_payroll"] == 0 for row in master_rows),
         "training_missing_target_record": sum(
             row["is_training_period"] == 1 and row["has_target_payroll_record"] == 0 for row in master_rows

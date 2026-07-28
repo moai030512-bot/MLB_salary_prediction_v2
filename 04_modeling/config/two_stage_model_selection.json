@@ -1,0 +1,58 @@
+{
+  "selected_model": "two_stage_extra_trees__soft_dollars",
+  "selection_metric": "four_fold_mean_mae_dollars",
+  "selection_value": 1827329.604121438,
+  "classifier_family": "extra_trees",
+  "routing": "soft_dollars",
+  "expert_family": "gradient_boosting",
+  "expert_target": "direct_log_salary",
+  "salary_bands": [
+    {
+      "label": "under_1m",
+      "display": "Under $1M",
+      "lower": 0.0,
+      "upper": 1000000.0
+    },
+    {
+      "label": "1m_5m",
+      "display": "$1M-$5M",
+      "lower": 1000000.0,
+      "upper": 5000000.0
+    },
+    {
+      "label": "5m_10m",
+      "display": "$5M-$10M",
+      "lower": 5000000.0,
+      "upper": 10000000.0
+    },
+    {
+      "label": "10m_20m",
+      "display": "$10M-$20M",
+      "lower": 10000000.0,
+      "upper": 20000000.0
+    },
+    {
+      "label": "20m_plus",
+      "display": "$20M+",
+      "lower": 20000000.0,
+      "upper": null
+    }
+  ],
+  "feature_set": "tree_reduced_main",
+  "training_rows": 2223,
+  "prediction_rows": 368,
+  "prediction_feature_year": 2026,
+  "prediction_target_year": 2027,
+  "partial_season_snapshot": true,
+  "comparison_with_existing_final_model": {
+    "final_model": "extra_trees__log_change_from_current",
+    "mae_change_dollars": 4435.240491342032,
+    "mae_change_percent": 0.24330759806123559
+  },
+  "versions": {
+    "python": "3.12.13",
+    "pandas": "2.3.3",
+    "numpy": "2.5.1",
+    "scikit_learn": "1.9.0"
+  }
+}

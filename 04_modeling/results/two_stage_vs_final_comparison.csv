@@ -1,0 +1,3 @@
+﻿model,fold_mean_mae_dollars,combined_oof_mae_dollars,combined_oof_rmse_dollars,combined_oof_median_absolute_error_dollars,combined_oof_r2_log1p_salary,mae_change_vs_final_dollars,mae_change_vs_final_percent
+extra_trees__log_change_from_current,1822894.363630096,1814386.1529889968,3156527.5976738357,783246.2430071682,0.817425552358259,0.0,0.0
+two_stage_extra_trees__soft_dollars,1827329.604121438,1819980.6023952332,3358308.4675872116,817618.0861778632,0.7795481949469116,4435.240491342032,0.24330759806123559

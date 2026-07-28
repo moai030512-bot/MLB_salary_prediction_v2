@@ -1,0 +1,18 @@
+{
+  "selected_model": "conditional_probability_routing_ensemble",
+  "routing_probability": "P(next_salary >= 5M)",
+  "selected_threshold": 0.8999999999999998,
+  "low_probability_model": "extra_trees__log_change_from_current",
+  "high_probability_model": "two_stage_extra_trees__soft_dollars",
+  "selection_metric": "four_fold_mean_mae_dollars",
+  "selection_value": 1797412.8382743387,
+  "improvement_vs_original_final_dollars": 25481.525355757214,
+  "improvement_vs_original_final_percent": 1.3978607792178108,
+  "oof_rows": 1279,
+  "oof_mixture_routed_count": 392,
+  "oof_mixture_routed_share": 0.3064894448788116,
+  "prediction_rows": 368,
+  "prediction_feature_year": 2026,
+  "prediction_target_year": 2027,
+  "partial_season_snapshot": true
+}

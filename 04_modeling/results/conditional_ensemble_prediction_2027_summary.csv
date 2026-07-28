@@ -1,0 +1,2 @@
+﻿prediction_year,n,mean,median,p25,p75,p90,minimum,maximum,mixture_routed_count,final_model_routed_count,predicted_increase_count,predicted_decrease_count
+2027,368,7196567.609546314,3121929.4094426855,1294300.501187888,9832774.051952444,20194704.82221308,187939.7378014892,39484359.81566728,102,266,258,110

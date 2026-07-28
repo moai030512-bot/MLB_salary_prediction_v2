@@ -45,7 +45,6 @@
 1,train,2019,2020,Brock Holt,9345
 1,train,2019,2020,Bryan Reynolds,19326
 1,train,2019,2020,Bryce Harper,11579
-1,train,2019,2020,Buster Posey,9166
 1,train,2019,2020,Byron Buxton,14161
 1,train,2019,2020,C.J. Cron,12546
 1,train,2019,2020,Carlos Correa,14162
@@ -123,7 +122,6 @@
 1,train,2019,2020,Hunter Dozier,15117
 1,train,2019,2020,Hunter Pence,8252
 1,train,2019,2020,Hunter Renfroe,15464
-1,train,2019,2020,Ian Desmond,6885
 1,train,2019,2020,Ian Happ,17919
 1,train,2019,2020,Ian Kinsler,6195
 1,train,2019,2020,J.D. Davis,16219
@@ -268,7 +266,6 @@
 1,train,2019,2020,Rougned Odor,12282
 1,train,2019,2020,Ryan Braun,3410
 1,train,2019,2020,Ryan McMahon,15112
-1,train,2019,2020,Ryan Zimmerman,4220
 1,train,2019,2020,Ryon Healy,15447
 1,train,2019,2020,Sandy León,5273
 1,train,2019,2020,Scott Kingery,17975
@@ -569,7 +566,6 @@
 1,train,2020,2021,Rhys Hoskins,16472
 1,train,2020,2021,Robbie Grossman,5254
 1,train,2020,2021,Roberto Pérez,2900
-1,train,2020,2021,Robinson Canó,3269
 1,train,2020,2021,Roman Quinn,13546
 1,train,2020,2021,Ronald Acuña Jr.,18401
 1,train,2020,2021,Ronald Guzmán,14388
@@ -1294,7 +1290,6 @@
 2,train,2019,2020,Brock Holt,9345
 2,train,2019,2020,Bryan Reynolds,19326
 2,train,2019,2020,Bryce Harper,11579
-2,train,2019,2020,Buster Posey,9166
 2,train,2019,2020,Byron Buxton,14161
 2,train,2019,2020,C.J. Cron,12546
 2,train,2019,2020,Carlos Correa,14162
@@ -1372,7 +1367,6 @@
 2,train,2019,2020,Hunter Dozier,15117
 2,train,2019,2020,Hunter Pence,8252
 2,train,2019,2020,Hunter Renfroe,15464
-2,train,2019,2020,Ian Desmond,6885
 2,train,2019,2020,Ian Happ,17919
 2,train,2019,2020,Ian Kinsler,6195
 2,train,2019,2020,J.D. Davis,16219
@@ -1517,7 +1511,6 @@
 2,train,2019,2020,Rougned Odor,12282
 2,train,2019,2020,Ryan Braun,3410
 2,train,2019,2020,Ryan McMahon,15112
-2,train,2019,2020,Ryan Zimmerman,4220
 2,train,2019,2020,Ryon Healy,15447
 2,train,2019,2020,Sandy León,5273
 2,train,2019,2020,Scott Kingery,17975
@@ -1818,7 +1811,6 @@
 2,train,2020,2021,Rhys Hoskins,16472
 2,train,2020,2021,Robbie Grossman,5254
 2,train,2020,2021,Roberto Pérez,2900
-2,train,2020,2021,Robinson Canó,3269
 2,train,2020,2021,Roman Quinn,13546
 2,train,2020,2021,Ronald Acuña Jr.,18401
 2,train,2020,2021,Ronald Guzmán,14388
@@ -2857,7 +2849,6 @@
 3,train,2019,2020,Brock Holt,9345
 3,train,2019,2020,Bryan Reynolds,19326
 3,train,2019,2020,Bryce Harper,11579
-3,train,2019,2020,Buster Posey,9166
 3,train,2019,2020,Byron Buxton,14161
 3,train,2019,2020,C.J. Cron,12546
 3,train,2019,2020,Carlos Correa,14162
@@ -2935,7 +2926,6 @@
 3,train,2019,2020,Hunter Dozier,15117
 3,train,2019,2020,Hunter Pence,8252
 3,train,2019,2020,Hunter Renfroe,15464
-3,train,2019,2020,Ian Desmond,6885
 3,train,2019,2020,Ian Happ,17919
 3,train,2019,2020,Ian Kinsler,6195
 3,train,2019,2020,J.D. Davis,16219
@@ -3080,7 +3070,6 @@
 3,train,2019,2020,Rougned Odor,12282
 3,train,2019,2020,Ryan Braun,3410
 3,train,2019,2020,Ryan McMahon,15112
-3,train,2019,2020,Ryan Zimmerman,4220
 3,train,2019,2020,Ryon Healy,15447
 3,train,2019,2020,Sandy León,5273
 3,train,2019,2020,Scott Kingery,17975
@@ -3381,7 +3370,6 @@
 3,train,2020,2021,Rhys Hoskins,16472
 3,train,2020,2021,Robbie Grossman,5254
 3,train,2020,2021,Roberto Pérez,2900
-3,train,2020,2021,Robinson Canó,3269
 3,train,2020,2021,Roman Quinn,13546
 3,train,2020,2021,Ronald Acuña Jr.,18401
 3,train,2020,2021,Ronald Guzmán,14388
@@ -4747,7 +4735,6 @@
 4,train,2019,2020,Brock Holt,9345
 4,train,2019,2020,Bryan Reynolds,19326
 4,train,2019,2020,Bryce Harper,11579
-4,train,2019,2020,Buster Posey,9166
 4,train,2019,2020,Byron Buxton,14161
 4,train,2019,2020,C.J. Cron,12546
 4,train,2019,2020,Carlos Correa,14162
@@ -4825,7 +4812,6 @@
 4,train,2019,2020,Hunter Dozier,15117
 4,train,2019,2020,Hunter Pence,8252
 4,train,2019,2020,Hunter Renfroe,15464
-4,train,2019,2020,Ian Desmond,6885
 4,train,2019,2020,Ian Happ,17919
 4,train,2019,2020,Ian Kinsler,6195
 4,train,2019,2020,J.D. Davis,16219
@@ -4970,7 +4956,6 @@
 4,train,2019,2020,Rougned Odor,12282
 4,train,2019,2020,Ryan Braun,3410
 4,train,2019,2020,Ryan McMahon,15112
-4,train,2019,2020,Ryan Zimmerman,4220
 4,train,2019,2020,Ryon Healy,15447
 4,train,2019,2020,Sandy León,5273
 4,train,2019,2020,Scott Kingery,17975
@@ -5271,7 +5256,6 @@
 4,train,2020,2021,Rhys Hoskins,16472
 4,train,2020,2021,Robbie Grossman,5254
 4,train,2020,2021,Roberto Pérez,2900
-4,train,2020,2021,Robinson Canó,3269
 4,train,2020,2021,Roman Quinn,13546
 4,train,2020,2021,Ronald Acuña Jr.,18401
 4,train,2020,2021,Ronald Guzmán,14388
@@ -6773,7 +6757,6 @@
 4,validation,2025,2026,Julio Rodríguez,23697
 4,validation,2025,2026,Jung Hoo Lee,33824
 4,validation,2025,2026,Junior Caminero,28163
-4,validation,2025,2026,Jurickson Profar,10815
 4,validation,2025,2026,Ke'Bryan Hayes,18577
 4,validation,2025,2026,Keibert Ruiz,19610
 4,validation,2025,2026,Kerry Carpenter,25961

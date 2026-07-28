@@ -1,0 +1,14 @@
+﻿model,category,development_2023_2025_mae_dollars,test_2026_mae_dollars,selection_detail,test_2026_rank
+extra_trees__log_change_from_current,tree,1902678.5669677376,1583541.7536171724,"target_mode=log_change_from_current, candidate_id=14",1
+random_forest__log_change_from_current,tree,1964861.0830042816,1682354.753709268,"target_mode=log_change_from_current, candidate_id=7",2
+conditional_ensemble,conditional_ensemble,1835497.2422161598,1692699.7762763463,threshold=0.350,3
+two_stage_extra_trees__soft_dollars,two_stage,1871185.9792687453,1695760.478679516,"classifier_family=extra_trees, routing=soft_dollars",4
+gradient_boosting__log_change_from_current,tree,1926296.9795169532,1721179.1864631576,"target_mode=log_change_from_current, candidate_id=26",5
+xgboost__log_change_from_current,tree,2100839.475177239,1788339.9794449983,"target_mode=log_change_from_current, candidate_id=42",6
+lightgbm__direct_log_salary,tree,2056926.449430939,1801840.847673492,"target_mode=direct_log_salary, candidate_id=54",7
+naive_current_salary,baseline,2112363.09870257,1977718.0712784813,,8
+elastic_net,regularized,2202294.255577827,2159384.377309098,candidate_id=16,9
+lasso,regularized,2200415.1990849883,2160419.707475871,candidate_id=8,10
+ridge,regularized,2330871.7965407483,2270770.0950369053,candidate_id=4,11
+linear_previous_salary,baseline,2504138.9475310403,2625364.3110526795,,12
+dummy_median_log,baseline,6233400.151862298,6312315.316653871,,13

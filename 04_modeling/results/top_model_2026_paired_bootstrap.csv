@@ -1,0 +1,4 @@
+﻿comparison,n_2026,mae_difference_dollars,ci95_low_dollars,ci95_high_dollars,probability_conditional_better
+gradient_boosting_minus_conditional,337,104100.74658879379,-56989.70738776635,250693.4126227028,0.8992
+extra_trees_minus_conditional,337,-33536.686257191344,-205647.06084417354,103469.77573598559,0.3578
+two_stage_minus_conditional,337,78682.03880515245,-11760.02078396289,170756.00484117863,0.9533

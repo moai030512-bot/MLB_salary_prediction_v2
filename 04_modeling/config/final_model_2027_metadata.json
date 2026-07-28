@@ -1,6 +1,7 @@
 {
-  "selected_model": "gradient_boosting__log_change_from_current",
-  "training_rows": 2228,
+  "selected_model": "extra_trees__log_change_from_current",
+  "model_artifact": "final_extra_trees_2027.joblib",
+  "training_rows": 2223,
   "training_feature_years": [
     2019,
     2025
@@ -17,8 +18,8 @@
   "empirical_interval": {
     "nominal_coverage": 0.8,
     "method": "symmetric absolute selected-model OOF log-error quantile",
-    "oof_rows": 1280,
-    "log_radius": 0.4800162298507292,
+    "oof_rows": 1279,
+    "log_radius": 0.49436452482513366,
     "note": "Diagnostic empirical range, not a guaranteed contractual or conformal interval."
   },
   "versions": {

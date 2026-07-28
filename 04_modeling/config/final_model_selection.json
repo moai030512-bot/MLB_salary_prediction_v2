@@ -1,18 +1,20 @@
 {
-  "selected_model": "gradient_boosting__log_change_from_current",
-  "model_family": "gradient_boosting",
+  "selected_model": "extra_trees__log_change_from_current",
+  "model_family": "extra_trees",
   "target_mode": "log_change_from_current",
   "selection_metric": "four_fold_mean_mae_dollars",
-  "selection_value": 1897430.09325768,
-  "improvement_vs_current_salary_baseline_percent": 8.850884062306775,
+  "selection_value": 1822894.363630096,
+  "improvement_vs_current_salary_baseline_percent": 12.306116878657956,
   "beats_current_salary_baseline_in_every_validation_year": true,
-  "candidate_id": 26,
+  "candidate_id": 14,
   "hyperparameters": {
-    "n_estimators": 150,
-    "learning_rate": 0.03,
-    "max_depth": 3.0,
+    "n_estimators": 350,
+    "learning_rate": null,
+    "max_depth": null,
     "min_samples_leaf": 5,
-    "loss": "huber"
+    "max_features": 0.8,
+    "loss": null,
+    "num_leaves": null
   },
   "final_fit_feature_set": "tree_reduced_main",
   "final_fit_target_salary_years": [

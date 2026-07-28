@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.ensemble import ExtraTreesRegressor, GradientBoostingRegressor, RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
@@ -65,6 +65,7 @@ def parse_args() -> argparse.Namespace:
 def make_pipeline(
     numeric: list[str],
     categorical: list[str],
+    model_family: str,
     hyperparameters: dict[str, object],
 ) -> Pipeline:
     preprocessing = ColumnTransformer(
@@ -88,14 +89,28 @@ def make_pipeline(
         remainder="drop",
         verbose_feature_names_out=False,
     )
-    model = GradientBoostingRegressor(
-        n_estimators=int(hyperparameters["n_estimators"]),
-        learning_rate=float(hyperparameters["learning_rate"]),
-        max_depth=int(hyperparameters["max_depth"]),
-        min_samples_leaf=int(hyperparameters["min_samples_leaf"]),
-        loss=str(hyperparameters["loss"]),
-        random_state=RANDOM_STATE,
-    )
+    if model_family in {"random_forest", "extra_trees"}:
+        estimator = RandomForestRegressor if model_family == "random_forest" else ExtraTreesRegressor
+        max_depth = hyperparameters["max_depth"]
+        model = estimator(
+            n_estimators=int(hyperparameters["n_estimators"]),
+            max_depth=None if max_depth is None else int(max_depth),
+            min_samples_leaf=int(hyperparameters["min_samples_leaf"]),
+            max_features=float(hyperparameters["max_features"]),
+            random_state=RANDOM_STATE,
+            n_jobs=-1,
+        )
+    elif model_family == "gradient_boosting":
+        model = GradientBoostingRegressor(
+            n_estimators=int(hyperparameters["n_estimators"]),
+            learning_rate=float(hyperparameters["learning_rate"]),
+            max_depth=int(hyperparameters["max_depth"]),
+            min_samples_leaf=int(hyperparameters["min_samples_leaf"]),
+            loss=str(hyperparameters["loss"]),
+            random_state=RANDOM_STATE,
+        )
+    else:
+        raise ValueError(f"Unsupported final model family: {model_family}")
     return Pipeline(steps=[("preprocess", preprocessing), ("model", model)])
 
 
@@ -128,8 +143,9 @@ def validate_inputs(
         raise ValueError("Final prediction features are not restricted to 2026.")
     if set(prediction_sample["target_salary_season"].astype(int).unique()) != {2027}:
         raise ValueError("Final prediction target year is not 2027.")
-    if selection["selected_model"] != "gradient_boosting__log_change_from_current":
-        raise ValueError("Selection config does not contain the expected final model.")
+    expected_model = f"{selection['model_family']}__{selection['target_mode']}"
+    if selection["selected_model"] != expected_model:
+        raise ValueError("Selection config model name, family, and target mode do not agree.")
     if train_sample.duplicated(["Season", "playerid"]).any() or prediction_sample.duplicated(["Season", "playerid"]).any():
         raise ValueError("Duplicate player-season rows exist in the final training or prediction sample.")
     return train_sample, prediction_sample
@@ -146,10 +162,18 @@ def empirical_log_interval(oof_path: Path, selected_model: str) -> tuple[float, 
 
 def build_predictions(
     prediction_sample: pd.DataFrame,
-    predicted_log_change: np.ndarray,
+    raw_prediction: np.ndarray,
+    target_mode: str,
     interval_radius: float,
 ) -> pd.DataFrame:
-    predicted_log_salary = prediction_sample[CURRENT_LOG].to_numpy(dtype=float) + predicted_log_change
+    if target_mode == "log_change_from_current":
+        predicted_log_salary = prediction_sample[CURRENT_LOG].to_numpy(dtype=float) + raw_prediction
+        predicted_log_change = raw_prediction
+    elif target_mode == "direct_log_salary":
+        predicted_log_salary = raw_prediction
+        predicted_log_change = predicted_log_salary - prediction_sample[CURRENT_LOG].to_numpy(dtype=float)
+    else:
+        raise ValueError(f"Unsupported final target mode: {target_mode}")
     predicted_salary = np.maximum(0.0, np.expm1(predicted_log_salary))
     current_salary = np.maximum(0.0, np.expm1(prediction_sample[CURRENT_LOG].to_numpy(dtype=float)))
     lower = np.maximum(0.0, np.expm1(predicted_log_salary - interval_radius))
@@ -229,14 +253,23 @@ def main() -> None:
         training, prediction, numeric, categorical, selection, temporal
     )
 
-    pipeline = make_pipeline(numeric, categorical, selection["hyperparameters"])
-    train_target = (train_sample[TARGET_LOG] - train_sample[CURRENT_LOG]).to_numpy(dtype=float)
+    pipeline = make_pipeline(
+        numeric, categorical, selection["model_family"], selection["hyperparameters"]
+    )
+    if selection["target_mode"] == "log_change_from_current":
+        train_target = (train_sample[TARGET_LOG] - train_sample[CURRENT_LOG]).to_numpy(dtype=float)
+    elif selection["target_mode"] == "direct_log_salary":
+        train_target = train_sample[TARGET_LOG].to_numpy(dtype=float)
+    else:
+        raise ValueError(f"Unsupported final target mode: {selection['target_mode']}")
     pipeline.fit(train_sample[feature_columns], train_target)
-    predicted_change = pipeline.predict(prediction_sample[feature_columns])
+    raw_prediction = pipeline.predict(prediction_sample[feature_columns])
     interval_radius, interval_oof_n = empirical_log_interval(
         args.oof_predictions.resolve(), str(selection["selected_model"])
     )
-    predictions = build_predictions(prediction_sample, predicted_change, interval_radius)
+    predictions = build_predictions(
+        prediction_sample, raw_prediction, str(selection["target_mode"]), interval_radius
+    )
 
     if not np.isfinite(predictions["predicted_salary_2027"]).all():
         raise ValueError("Non-finite 2027 salary predictions were produced.")
@@ -277,9 +310,11 @@ def main() -> None:
         "selected_model": selection,
         "empirical_80pct_log_interval_radius": interval_radius,
     }
-    joblib.dump(artifact, model_dir / "final_gradient_boosting_2027.joblib")
+    model_filename = f"final_{selection['model_family']}_2027.joblib"
+    joblib.dump(artifact, model_dir / model_filename)
     metadata = {
         "selected_model": selection["selected_model"],
+        "model_artifact": model_filename,
         "training_rows": len(train_sample),
         "training_feature_years": [2019, 2025],
         "training_target_salary_years": [2020, 2026],

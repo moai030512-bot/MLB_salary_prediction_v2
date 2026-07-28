@@ -143,7 +143,10 @@ cd C:\Users\user\Documents\MLB_salary_prediction_v2
 02_data_preprocessing/model_input/modeling_master_hitters_2019_2026.csv
 02_data_preprocessing/model_input/training_hitters_2019_2025.csv
 02_data_preprocessing/model_input/prediction_hitters_2026_for_2027.csv
+02_data_preprocessing/model_input/excluded_zero_target_salary_cases.csv
 ```
+
+확인 완료된 다음 시즌 연봉이 0달러인 5건(시즌 전체 옵트아웃 3건, 무급 PED 징계 2건)은 정상적인 연봉 형성 과정과 다른 외부 사건으로 보아 학습·검증 표본에서 제외합니다. 원본과 마스터 테이블에서는 삭제하지 않고 별도 제외 파일에 보존합니다.
 
 ## 2-6. 모델 입력 열 및 변환 규칙
 
